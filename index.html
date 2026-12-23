@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080610" />
+    <meta
+      name="description"
+      content="Téléchargez gratuitement oneAI pour Windows. Discutez avec plusieurs fournisseurs IA, Codex et des agents dans un seul espace de travail."
+    />
+    <title>Télécharger oneAI — Windows</title>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --accent: #9136ff;
+        --ink: #efebff;
+        --muted: #aaa1c1;
+        --panel: #100b1b;
+        --surface: #080610;
+        --glass: rgb(21 13 36 / .8);
+        --field: rgb(163 132 218 / .08);
+        --line: rgb(184 151 241 / .16);
+        --edge: rgb(184 151 241 / .27);
+        --selected: rgb(137 63 242 / .18);
+        --oneai-gradient: linear-gradient(110deg, #39aaff 0%, #8259f5 53%, #eb56cf 100%);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { min-width: 320px; min-height: 100%; background: var(--surface); }
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        color: var(--ink);
+        background: var(--surface);
+        font-family: Satoshi, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      body::before {
+        position: fixed;
+        z-index: 0;
+        inset: -1px;
+        content: "";
+        background: url("./aurora-space.svg") center / cover no-repeat;
+        pointer-events: none;
+      }
+      a { color: inherit; }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        place-items: center;
+        padding: clamp(20px, 5vw, 64px);
+      }
+      .wrap { width: min(100%, 880px); }
+      .panel {
+        overflow: hidden;
+        border: 1px solid var(--edge);
+        border-radius: 22px;
+        background: linear-gradient(160deg, rgb(255 255 255 / .055), transparent 34%), var(--glass);
+        box-shadow: 0 30px 90px -50px rgb(0 0 0 / .9);
+        backdrop-filter: blur(24px) saturate(1.2);
+        -webkit-backdrop-filter: blur(24px) saturate(1.2);
+      }
+      .topbar {
+        display: flex;
+        min-height: 74px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px clamp(20px, 4vw, 36px);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: inline-flex;
+        min-width: 0;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -.05em;
+        text-decoration: none;
+      }
+      .brand img { display: block; width: 30px; height: 30px; object-fit: contain; }
+      .official-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--field);
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        flex: none;
+        border-radius: 50%;
+        background: #9c68ff;
+        box-shadow: 0 0 10px rgb(156 104 255 / .65);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(100px, 150px) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(24px, 5vw, 58px);
+        padding: clamp(30px, 6vw, 66px) clamp(24px, 6vw, 64px) clamp(32px, 6vw, 64px);
+      }
+      .mark {
+        display: grid;
+        width: clamp(96px, 14vw, 142px);
+        aspect-ratio: 1;
+        place-items: center;
+        justify-self: center;
+      }
+      .mark img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 20px #8125ff40);
+      }
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #b89af3;
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(34px, 5vw, 52px);
+        font-weight: 650;
+        letter-spacing: -.055em;
+        line-height: 1.08;
+      }
+      h1 span {
+        background: linear-gradient(100deg, #9876ff, #9a35ff);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .description {
+        max-width: 590px;
+        margin: 16px 0 24px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .download-button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        padding: 12px 19px;
+        border: 1px solid rgb(255 255 255 / .2);
+        border-radius: 13px;
+        background: var(--oneai-gradient);
+        box-shadow: 0 9px 28px -13px rgb(130 89 245 / .85), inset 0 1px 0 rgb(255 255 255 / .25);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 650;
+        text-decoration: none;
+        transition: box-shadow .22s ease, border-color .22s ease, filter .22s ease;
+      }
+      .download-button:hover {
+        border-color: rgb(255 255 255 / .42);
+        box-shadow: 0 0 0 1px rgb(145 54 255 / .55), 0 0 25px -5px rgb(145 54 255 / .8), inset 0 1px 0 rgb(255 255 255 / .32);
+        filter: brightness(1.08);
+      }
+      .download-button:focus-visible { outline: 2px solid #d5bdff; outline-offset: 4px; }
+      .download-button svg { width: 18px; height: 18px; flex: none; }
+      .details {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 0 clamp(24px, 6vw, 64px) 28px;
+      }
+      .detail {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 3px;
+        padding: 15px 20px 0 0;
+        border-top: 1px solid var(--line);
+      }
+      .detail + .detail { padding-left: 20px; border-left: 1px solid var(--line); }
+      .detail-label {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+      .detail strong { font-size: 13px; font-weight: 600; }
+      .detail small { color: var(--muted); font-size: 11px; }
+      @media (max-width: 620px) {
+        .page { padding: 16px 12px; }
+        .panel { border-radius: 18px; }
+        .topbar { min-height: 62px; padding: 12px 18px; }
+        .brand { gap: 8px; font-size: 19px; }
+        .brand img { width: 27px; height: 27px; }
+        .official-badge { gap: 6px; padding: 6px 8px; font-size: 10px; }
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
+          gap: 16px;
+          padding: 28px 20px 26px;
+          text-align: center;
+        }
+        .mark { width: 88px; }
+        .hero-copy { width: 100%; }
+        h1 { font-size: clamp(32px, 9vw, 44px); }
+        .description { margin: 13px 0 20px; font-size: 14px; }
+        .download-button { width: 100%; }
+        .details { grid-template-columns: minmax(0, 1fr); padding: 0 20px 18px; }
+        .detail, .detail + .detail { padding: 11px 0; border-right: 0; border-left: 0; }
+        .detail { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+        .detail-label { width: 100%; }
+      }
+      @media (max-width: 360px) {
+        .official-badge { font-size: 0; }
+        .status-dot { width: 8px; height: 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="wrap">
+        <section class="panel" aria-labelledby="page-title">
+          <header class="topbar">
+            <a class="brand" href="./" aria-label="oneAI — page d’accueil">
+              <img src="./oneai-mark.png" alt="" width="30" height="30" />
+              <span>oneAI</span>
+            </a>
+            <span class="official-badge"><span class="status-dot" aria-hidden="true"></span>Téléchargement Windows</span>
+          </header>
+
+          <section class="hero">
+            <div class="mark"><img src="./oneai-mark.png" alt="Logo oneAI" width="142" height="142" /></div>
+            <div class="hero-copy">
+              <p class="eyebrow">Votre espace de travail IA</p>
+              <h1 id="page-title">oneAI, <span>sur Windows.</span></h1>
+              <p class="description">Discutez avec plusieurs fournisseurs IA, utilisez Codex et des agents, et organisez vos projets dans une seule application.</p>
+              <a id="download-installer" class="download-button" href="./oneai-setup.exe" download="oneai-setup.exe" aria-label="Télécharger gratuitement oneAI pour Windows 64 bits">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.75v10.5m0 0 4.25-4.25M12 14.25 7.75 10M4.5 16v3.25h15V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Télécharger oneAI</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="details" aria-label="Détails du téléchargement">
+            <div class="detail"><span class="detail-label">Compatibilité</span><strong>Windows 64 bits (x64)</strong><small>Microsoft Edge WebView2 requis</small></div>
+            <div class="detail"><span class="detail-label">Version actuelle</span><strong id="current-version">2.2.6</strong><small>Installateur Windows</small></div>
+            <div class="detail"><span class="detail-label">Taille du fichier</span><strong>4,67 Mo</strong><small>Téléchargement gratuit</small></div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script>
+      fetch('https://api.github.com/repos/OneAIcorp/oneai/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
+      })
+        .then(response => {
+          if (!response.ok) throw new Error('Version GitHub indisponible');
+          return response.json();
+        })
+        .then(release => {
+          if (typeof release.tag_name !== 'string') return;
+          const version = release.tag_name.replace(/^v/i, '');
+          if (/^\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(version)) {
+            document.getElementById('current-version').textContent = version;
+          }
+          const installer = release.assets?.find(asset => /_x64-setup\.exe$/i.test(asset.name))
+            ?? release.assets?.find(asset => /-setup\.exe$/i.test(asset.name));
+          if (installer?.browser_download_url) {
+            const button = document.getElementById('download-installer');
+            button.href = installer.browser_download_url;
+            button.download = installer.name;
+          }
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>
+
